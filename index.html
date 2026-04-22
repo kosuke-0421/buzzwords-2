@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>単語１つで決まる！万バズワード90選</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#FBF0EA;font-family:'Noto Sans JP',sans-serif;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;padding:16px 14px 40px}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px}
+.nav-btn{background:#F2703A;border:none;color:#fff;padding:10px 20px;font-family:'Noto Sans JP',sans-serif;font-weight:700;font-size:14px;cursor:pointer;border-radius:24px}
+.nav-btn:active{opacity:.75}
+.counter{color:#9B5B3A;font-size:13px;font-weight:700;text-align:center;flex:1}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tab{flex:1;background:#fff;border:none;border-radius:20px;padding:8px 4px;font-family:'Noto Sans JP',sans-serif;font-size:11px;font-weight:700;cursor:pointer;color:#aaa;transition:all .2s}
+.tab:active{opacity:.8}
+.slide{background:#fff;border-radius:24px;overflow:hidden;min-height:520px}
+.cover{background:#FBF0EA;padding:28px 20px;display:flex;flex-direction:column;align-items:center;gap:18px;min-height:520px}
+.cover-badge{display:inline-flex;align-items:center;gap:6px;background:#F2703A;color:#fff;font-size:11px;font-weight:700;padding:6px 18px;border-radius:24px;letter-spacing:.06em}
+.cat-rows{width:100%;display:flex;flex-direction:column;gap:10px}
+.cat-btn{width:100%;background:#fff;border:none;border-radius:50px;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-family:'Noto Sans JP',sans-serif}
+.cat-btn:active{opacity:.8}
+.start-btn{width:100%;border:none;color:#fff;padding:16px;font-family:'Noto Sans JP',sans-serif;font-weight:700;font-size:15px;border-radius:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;background:#F2703A}
+.start-btn:active{opacity:.8}
+.list-page{padding:20px 16px 24px}
+.list-header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.list-title{font-size:20px;font-weight:900;color:#1A1A1A}
+.list-sub{font-size:11px;font-weight:700;margin-bottom:16px}
+.word-grid{display:flex;flex-direction:column;gap:8px}
+.word-row{display:flex;align-items:stretch;gap:8px}
+.word-num{min-width:28px;font-size:11px;font-weight:700;color:#ccc;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.word-card{flex:1;border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;border:none;font-family:'Noto Sans JP',sans-serif;text-align:left;transition:opacity .15s}
+.word-card:active{opacity:.75}
+.word-text{font-size:15px;font-weight:900;line-height:1.3;flex:1}
+.word-arrow{font-size:13px;opacity:.45;flex-shrink:0}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;align-items:flex-end;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:24px 24px 0 0;padding:28px 22px 40px;width:100%;max-width:480px;animation:slideUp .22s ease}
+@keyframes slideUp{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-cat{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;margin-bottom:14px}
+.modal-word{font-size:26px;font-weight:900;color:#1A1A1A;margin-bottom:6px;line-height:1.3}
+.modal-sub{font-size:11px;font-weight:700;margin-bottom:16px}
+.modal-divider{height:1px;background:#F5E8DE;margin-bottom:14px}
+.modal-meaning-label{font-size:10px;font-weight:700;letter-spacing:.1em;margin-bottom:6px}
+.modal-meaning{font-size:13px;color:#666;line-height:1.85;margin-bottom:16px}
+.modal-example{border-radius:14px;padding:14px 16px}
+.modal-ex-label{font-size:10px;font-weight:700;opacity:.65;margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.modal-ex-text{font-size:14px;font-weight:700;line-height:1.65}
+.modal-close{width:100%;background:#F5E8DE;border:none;border-radius:12px;padding:13px;font-family:'Noto Sans JP',sans-serif;font-weight:700;font-size:14px;color:#9B5B3A;cursor:pointer;margin-top:16px}
+.modal-close:active{opacity:.8}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <button class="nav-btn" id="prev">◀ 前へ</button>
+    <div class="counter" id="ctr"></div>
+    <button class="nav-btn" id="next">次へ ▶</button>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab" data-page="0">表紙</button>
+    <button class="tab" data-page="1">フック</button>
+    <button class="tab" data-page="2">釘付け</button>
+    <button class="tab" data-page="3">CTA導線</button>
+  </div>
+  <div id="slide" class="slide"></div>
+</div>
+
+<div class="modal-overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-cat" id="m-cat"></div>
+    <div class="modal-word" id="m-word"></div>
+    <div class="modal-sub" id="m-sub"></div>
+    <div class="modal-divider"></div>
+    <div class="modal-meaning-label" id="m-mlabel">■ 心理的意味</div>
+    <div class="modal-meaning" id="m-meaning"></div>
+    <div class="modal-example" id="m-example">
+      <div class="modal-ex-label" id="m-elabel"></div>
+      <div class="modal-ex-text" id="m-etext"></div>
+    </div>
+    <button class="modal-close" onclick="closeModal()">閉じる</button>
+  </div>
+</div>
+
+<script>
+const PAGES=[
+  {type:"cover"},
+  {type:"list",cat:"フック"},
+  {type:"list",cat:"釘付けワード"},
+  {type:"list",cat:"CTAワード"}
+];
+
+const cats={
+  "フック":     {color:"#D63A1F",light:"#FEE8E4",textOnColor:"#fff", sub:"思わず止まる言葉",  label:"フック"},
+  "釘付けワード":{color:"#F5C800",light:"#FFF8DC",textOnColor:"#1A1A1A",sub:"視聴継続を引っ張る言葉",label:"釘付け"},
+  "CTAワード":  {color:"#2176AE",light:"#E6F2FB",textOnColor:"#fff", sub:"行動に繋げる言葉", label:"CTA導線"}
+};
+
+// ★ 徹底的に「単語・短フレーズ」に刷新
+const words={
+  "フック":[
+    {short:"ヤバい",           m:"「損をしたくない」という人間の本能を刺激し、時代に取り残される不安を解消したい心理を突く。",              e:"知らなきゃヤバい。2026年最新のAI活用術TOP5。"},
+    {short:"論外",             m:"視聴者が「常識」だと思っていることを否定し、強烈な違和感で「正解」を知りたくさせる。",                    e:"『AIは難しい』なんて思ってたら論外。実はスマホだけで完結します。"},
+    {short:"絶対ダメ",         m:"禁止されるほど気になってしまう心理(カリギュラ効果)を使い、安全に使いたい層の興味を引く。",                e:"ChatGPTに絶対に入力しちゃダメな個人情報5選。"},
+    {short:"違うんですよ",     m:"視聴者の予想を先回りして裏切ることで、意外な活用法へ強力に引き込む。",                                    e:"『AIにこんな個人的な悩み相談できない』って思いますよね?違うんですよ。"},
+    {short:"強制したら",       m:"実験的な好奇心を煽り、AIの限界や未知の可能性を確認したくなる結末へ誘導する。",                            e:"AIに『1ヶ月分の献立と買い物リストを作って』と強制したらどうなるか?"},
+    {short:"トレンド終了",     m:"古い手法を「終わったもの」として切り捨て、次に紹介する情報の価値を際立たせる。",                          e:"〇〇のやり方はライバルが多すぎてトレンド終了。今は最新AIを使いましょう。"},
+    {short:"手遅れ",           m:"出遅れたと感じている人の焦燥感に寄り添い、後発でも追いつける方法があることを期待させる。",                e:"『AIなんて今から始めるのは手遅れかな』と思っている方へ。実は今がチャンスです。"},
+    {short:"無能",             m:"有名ツールの限界を提示し、より質の高い結果を求める層に対して代替案への渇望を生む。",                      e:"実は、あの有名AIも無料版だと無能になります。真価を発揮させるならこっち。"},
+    {short:"オーバースペック", m:"期待が大きすぎるツールの弱点をあえて指摘し、本当に使いやすいツールの信頼性を高める。",                    e:"話題のAI、実は回答の質が落ちてるし、オーバースペック過ぎて手に余ります。"},
+    {short:"戦力外",           m:"情報の鮮度を重視する層に、具体的な「戦力外」という言葉で最適な選択基準を提示する。",                      e:"最新情報に弱いAIは、正直もう普段使いでは戦力外です。"},
+    {short:"昭和",             m:"非効率な習慣を「古い」とラベリングし、スマートで新しいやり方への移行を推奨する。",                        e:"一から文章をひねり出すのは、もう昭和の働き方です。AIに下書きさせましょう。"},
+    {short:"大損",             m:"消費する側から発信する側(AIを使う側)へ回ることのメリットを説き、現状に警鐘を鳴らす。",                    e:"まだAI動画を見てるだけ?誰でも作れる今、見る専のままだと大損です。"},
+    {short:"10年後も変わらない",m:"現状維持のリスクを厳しく言語化し、AIという新しい武器を手に取ることの必要性を説く。",                   e:"今の作業を繰り返しても、10年後の人生は変わりません。AIで仕組みを変えましょう。"},
+    {short:"ググる時代は終了", m:"長年の当たり前の習慣が変わる衝撃を与え、AI検索による時短と圧倒的な利便性を提示する。",                   e:"もうググる時代は終了。これからはAIエージェントに聞くのが正解です。"},
+    {short:"最強の呪文",       m:"難しい操作や指示(プロンプト)を「魔法」のように簡単にできるイメージに変え、ハードルを下げる。",            e:"ChatGPTが劇的に使いやすくなる、たった1行の最強の呪文。"},
+  ],
+  "釘付けワード":[
+    {short:"最短ルート",       m:"試行錯誤や無駄を省き、即座に結果を手にしたいという現代人のタイパ欲求を満たす。",                          e:"AI特有のまわりくどさを省き、あなたが欲しい最短ルートの答えを出してくれます。"},
+    {short:"生命線",           m:"単なるツールではなく、生活や仕事に欠かせないインフラ(生命線)であることを強調する。",                      e:"リサーチから作成まで、これ一つで完結。もはや手放せない生命線です。"},
+    {short:"丸投げ",           m:"圧倒的な自動化(丸投げ)の快感と、その分野での最高峰であることを保証して安心させる。",                     e:"面倒な集計は丸投げで完結。精度の高さでこのAIの右に出るものはありません。"},
+    {short:"バグレベル",       m:"期待値を大きく超える異常なクオリティを表現し、プロを凌駕する爽快感を与える。",                            e:"生成された画像の精度はもはやバグレベル。完成度にはプロも震えます。"},
+    {short:"最強の同僚",       m:"AIを優秀なパートナーとして擬人化し、面倒な作業を一瞬で終わらせる「味方」としての価値を強調。",            e:"残業時間を一気に蹴り飛ばしてくれる、あなたにとって最強の同僚です。"},
+    {short:"チート",           m:"努力をスキップして、ズルいくらい簡単に結果が出るという特別感と優越感を演出。",                            e:"自分で書かずに高品質な企画書が完成。これは完全に『チート』です。"},
+    {short:"ATM",              m:"労働という概念を捨て、お金を生む仕組みとしての完成度の高さを直感的に伝える。",                            e:"AIとSNSを連携すれば、もはや副業ではなく『ATM』のような仕組みになります。"},
+    {short:"寝てる間に稼ぐ",   m:"人生最大のコストである「時間」の自由を手にするための、自動化の魅力を想起させる。",                        e:"寝ている間にAIが商品を売ってくれる『仕組み』を、今のうちに作りましょう。"},
+    {short:"センス不要",       m:"視聴者が抱えるコンプレックス(文章、デザイン)を無効化し、誰でも参入できることを強調。",                    e:"デザインセンスはもう要りません。好みのイメージをAIに伝えるだけです。"},
+    {short:"穴場",             m:"希少性と先行者利益への期待感を最大化させ、今すぐやるべき理由を刷り込む。",                                e:"このAI活用法、日本で始めてる人はまだ少ないからかなりの穴場です。"},
+    {short:"もう戻れない",     m:"一度使うと戻れない中毒的な便利さをユーモラスに伝え、試してみたい欲求を高める。",                          e:"便利すぎて、正直これなしで仕事するのはムリな体になってしまいました。"},
+    {short:"一発逆転",         m:"単なる効率化を超えた、人生の大きな変化(ターニングポイント)を予感させる。",                                e:"このAIはまさに革命。個人でも企業並みの成果が出せる人生一発逆転の手段です。"},
+    {short:"圧倒的な差",       m:"周囲より優位に立ちたいという、全世代が持つ相対的な優越感のベネフィットを強調。",                          e:"今のうちからAIを使いこなせば、周りに圧倒的な差をつけることができます。"},
+    {short:"騙されたと思って", m:"発信者の強い推薦によって、視聴者の「迷い」を「期待」へと変え、行動の背中を押す。",                        e:"騙されたと思って1度使ってみて。日々の作業が劇的に変わります。"},
+    {short:"大化け",           m:"自分の能力を拡張し、凡人のアイデアがプロ級の成果物に化ける「魔法」のような体験を約束。",                  e:"AIとの対話で思考の限界を突破。ありふれた案が勝てる企画に大化けします。"},
+  ],
+  "CTAワード":[
+    {short:"時間を取り戻す",   m:"フォローを「発信者のため」ではなく、「自分の時間を取り戻すため」の合理的投資と定義。",                    e:"無駄な時間をAIで削り、自分の時間を取り戻したい人はフォローしてね。"},
+    {short:"代わりにやらせる", m:"「自分が働く」から「AIに働かせる」未来への移行というワクワク感を入り口にする。",                          e:"AIに『自分の代わり』をさせる準備、始めていきたい人はフォロー必須です。"},
+    {short:"コメント欄へ",     m:"コメント欄への誘導により、動画の滞在時間とエンゲージメントを最大化させるテクニック。",                    e:"この後に入力する言葉が一番大切。忘れないようにコメント欄に書いておきます。"},
+    {short:"キャプションへ",   m:"情報の「保存(ブックマーク)」を促し、キャプションを読み込むことで滞在時間を爆上げする。",                 e:"紹介したプロンプトは、そのまま使えるようにキャプションにまとめてあります。"},
+    {short:"収入を加速",       m:"全世代共通の「生活の質を上げたい」という欲求を、「収入の加速」という言葉で肯定。",                        e:"AIを使って収入を加速させ、生活を豊かにしたい人はフォローしておいて。"},
+    {short:"隙間時間で稼ぐ",   m:"「隙間時間」「在宅」という、現代人が抱える自由な働き方への強いインサイトに刺す。",                       e:"隙間時間に在宅で賢く稼ぎたい人は、プロフィールのリンクをチェック。"},
+    {short:"評価が爆上がり",   m:"最小の努力で最大の成果(評価)を得たいという、人間の本音を真っ向から肯定して誘導。",                       e:"AIで賢く力を抜いて、周りからの評価も爆上げしたい人はフォロー推奨。"},
+    {short:"人生を立て直す",   m:"現状に強い不安がある層に、AIという救済の手段を提示してフォローへと繋げる。",                              e:"将来の不安をなくし、AIを味方にして人生を立て直したい方は今のうちにフォロー。"},
+    {short:"労働は限界",       m:"視聴者の抱える「疲労感」に深く共感し、仕組み化という新しい扉を開かせる言葉。",                            e:"肉体労働で稼ぐのはもう限界。仕組み化で楽になりたい人は僕をフォローして。"},
+    {short:"見逃し厳禁",       m:"損失回避の心理を利用。フォローしておくことが自分の利益を守ることだと錯覚させる。",                        e:"本当に使える最新のAI術を見逃したくない人は、フォローしておいてください。"},
+    {short:"プロフィールへ",   m:"興味が最高潮の層を、より深い情報(公式LINE等)へスムーズに送る導線。",                                      e:"具体的なやり方を詳しく知りたい人は、プロフィールのリンクをチェックしてね。"},
+    {short:"やらない理由なし", m:"行動することを「当たり前」と定義し、迷っている人の背中を論理的に強く押す。",                              e:"これだけのことが無料でできる。もう、やらない理由ないよね。"},
+    {short:"フォローして",     m:"提供した価値を再確認させ、フォローすれば同じ質の情報が得られることを約束する。",                          e:"こんな感じに、明日からすぐ使えるAIに詳しくなりたい方はフォローしてください。"},
+    {short:"今日から始める",   m:"情報を得た後の「具体的な第一歩」を提示し、ユーザーを次の行動フェーズへ移す。",                            e:"これらのツールを使って、今日からAI活用を始めたい人はプロフィールのリンクへ。"},
+    {short:"今日で終わりにする",m:"視聴者が最も嫌がる負の感情からの解放を宣言し、保存やフォローへと繋げる。",                              e:"面倒な文章作成は、今日であなたの人生からなくなります。忘れないように保存して。"},
+  ]
+};
+
+const fire=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C12 2 8 6.5 8 10C8 10 6 9 6 7C4 9.5 3 12 3 14C3 18.42 7.58 22 12 22C16.42 22 21 18.42 21 14C21 9.5 17 5 12 2ZM12 20C9.24 20 7 17.76 7 15C7 13.5 8 12 9 11C9 12.5 10 13.5 11 13.5C11 11 13 9 13 7C15 9 17 11.5 17 15C17 17.76 14.76 20 12 20Z"/></svg>`;
+
+let cur=0;
+const total=PAGES.length;
+
+function goTo(i){cur=i;render();}
+
+function openModal(cat,idx){
+  const c=cats[cat];
+  const w=words[cat][idx];
+  const oc=c.color==='#F5C800'?'#9A7A00':c.color;
+  document.getElementById('m-cat').style.cssText=`background:${c.light};color:${oc};display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;margin-bottom:14px`;
+  document.getElementById('m-cat').innerHTML=`<span style="color:${c.color};display:flex;align-items:center">${fire(12)}</span>${c.label}`;
+  document.getElementById('m-word').textContent=w.short;
+  document.getElementById('m-sub').style.color=oc;
+  document.getElementById('m-sub').textContent=c.sub;
+  document.getElementById('m-mlabel').style.color=c.color;
+  document.getElementById('m-example').style.background=c.color;
+  const exLabelColor=c.color==='#F5C800'?'rgba(0,0,0,0.4)':'rgba(255,255,255,0.65)';
+  document.getElementById('m-elabel').style.color=exLabelColor;
+  document.getElementById('m-elabel').innerHTML=`<span style="color:${c.textOnColor};display:flex;align-items:center">${fire(12)}</span>使用例`;
+  document.getElementById('m-meaning').textContent=w.m;
+  document.getElementById('m-etext').style.color=c.textOnColor;
+  document.getElementById('m-etext').textContent=w.e;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeModal(e){
+  if(!e||e.target===document.getElementById('overlay'))
+    document.getElementById('overlay').classList.remove('open');
+}
+
+function renderCover(){
+  const rows=[
+    {cat:"フック",     color:"#D63A1F",tc:"#fff",   label:"フック",     pg:1},
+    {cat:"釘付けワード",color:"#F5C800",tc:"#1A1A1A",label:"釘付けワード",pg:2},
+    {cat:"CTAワード",  color:"#2176AE",tc:"#fff",   label:"CTA導線",    pg:3},
+  ].map(r=>`
+    <button class="cat-btn" onclick="goTo(${r.pg})">
+      <span style="font-size:15px;font-weight:700;color:#1A1A1A">${r.label}</span>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="background:${r.color};color:${r.tc};font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px">15選</span>
+        <span style="color:${r.color};display:flex;align-items:center">${fire(26)}</span>
+      </div>
+    </button>
+  `).join('');
+  return `<div class="cover">
+
+    <div style="text-align:center">
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px">
+        <span style="color:#F2703A;display:flex;align-items:center">${fire(36)}</span>
+        <span style="color:#F2703A;display:flex;align-items:center">${fire(50)}</span>
+        <span style="color:#F2703A;display:flex;align-items:center">${fire(36)}</span>
+      </div>
+      <div style="font-size:14px;font-weight:700;color:#F2703A;margin-bottom:10px;letter-spacing:.05em">そのまま使える</div>
+      <div style="font-size:28px;font-weight:900;color:#1A1A1A;line-height:1.2">
+        単語１つで決まる！<br><span style="color:#F2703A;white-space:nowrap">万バズワード90選</span>
+      </div>
+    </div>
+    <div class="cat-rows">
+      ${rows}
+      <div style="font-size:11px;color:#aaa;text-align:center;margin-top:2px">炎アイコンをタップで各カテゴリへジャンプ</div>
+    </div>
+    <button class="start-btn" onclick="goTo(1)"><span style="color:#fff;display:flex;align-items:center">${fire(18)}</span>最初から見る</button>
+  </div>`;
+}
+
+function renderList(cat){
+  const c=cats[cat];
+  const list=words[cat];
+  const oc=c.color==='#F5C800'?'#9A7A00':c.color;
+  const rows=list.map((w,i)=>`
+    <div class="word-row">
+      <div class="word-num">${String(i+1).padStart(2,'0')}</div>
+      <button class="word-card" style="background:${c.light}" onclick="openModal('${cat}',${i})">
+        <span class="word-text" style="color:${oc}">${w.short}</span>
+        <span class="word-arrow" style="color:${c.color}">▶</span>
+      </button>
+    </div>
+  `).join('');
+  return `<div class="list-page">
+    <div class="list-header">
+      <span style="color:${c.color};display:flex;align-items:center">${fire(24)}</span>
+      <span class="list-title">${c.label}</span>
+      <span style="background:${c.color};color:${c.textOnColor};font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px;margin-left:4px">${list.length}選</span>
+    </div>
+    <div class="list-sub" style="color:${oc}">${c.sub}　— タップで使い方を見る</div>
+    <div class="word-grid">${rows}</div>
+  </div>`;
+}
+
+function updateTabs(){
+  const colors=['#F2703A','#D63A1F','#C49A00','#2176AE'];
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    const active=i===cur;
+    t.style.background=active?colors[i]:'#fff';
+    t.style.color=active?(i===2?'#1A1A1A':'#fff'):'#aaa';
+  });
+}
+
+function render(){
+  const p=PAGES[cur];
+  document.getElementById('ctr').textContent=`${cur+1} / ${total}`;
+  document.getElementById('slide').innerHTML=p.type==='cover'?renderCover():renderList(p.cat);
+  updateTabs();
+  const colors=['#F2703A','#D63A1F','#C49A00','#2176AE'];
+  document.querySelectorAll('.nav-btn').forEach(b=>{b.style.background=colors[cur];b.style.color='#fff';});
+}
+
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>goTo(+t.dataset.page));
+});
+document.getElementById('prev').onclick=()=>{if(cur>0){cur--;render();}};
+document.getElementById('next').onclick=()=>{if(cur<total-1){cur++;render();}};
+
+let sx=0;
+document.querySelector('.app').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+document.querySelector('.app').addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-sx;
+  if(Math.abs(dx)>50){dx<0?document.getElementById('next').click():document.getElementById('prev').click();}
+},{passive:true});
+
+render();
+</script>
+</body>
+</html>
